@@ -1,5 +1,5 @@
 name := 'cosmic-applet-moon'
-appid := 'io.github.gavril_amarant.cosmic-applet-moon'
+appid := 'io.github.gavril_amarant.cosmic-ext-applet-moon'
 icon_src := 'assets/icons/moon-6.png'
 
 deps:

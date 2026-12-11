@@ -2,7 +2,7 @@ use cosmic::iced::widget::image::Handle;
 use chrono::{DateTime, Local, Utc};
 
 
-pub const APP_ID: &str = "io.github.gavril_amarant.cosmic-applet-moon";
+pub const APP_ID: &str = "io.github.gavril_amarant.cosmic-ext-applet-moon";
 pub const APP_VERSION: &str = "v1.1.1";
 pub const APP_HOMEPAGE: &str = "https://github.com/gavril-amarant/cosmic-applet-moon?tab=readme-ov-file#readme-ov-file";
 

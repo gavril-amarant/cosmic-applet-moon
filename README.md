@@ -96,8 +96,8 @@ A lightweight, 100% offline panel applet for the [COSMIC Desktop Environment](ht
 - **Fedora / Arch / Pop!_OS / Ubuntu / Debian**
   ```bash
   rm -f ~/.local/bin/cosmic-applet-moon
-  rm -f ~/.local/share/applications/io.github.gavril_amarant.cosmic-applet-moon.desktop
-  rm -f ~/.local/share/icons/hicolor/128x128/apps/io.github.gavril_amarant.cosmic-applet-moon.png
+  rm -f ~/.local/share/applications/io.github.gavril_amarant.cosmic-ext-applet-moon.desktop
+  rm -f ~/.local/share/icons/hicolor/128x128/apps/io.github.gavril_amarant.cosmic-ext-applet-moon.png
   gtk-update-icon-cache -f -t ~/.local/share/icons/hicolor 2>/dev/null || true   
   ```
 

@@ -1,5 +1,5 @@
 {
-  "app-id": "io.github.gavril_amarant.cosmic-applet-moon",
+  "app-id": "io.github.gavril_amarant.cosmic-ext-applet-moon",
   "runtime": "org.freedesktop.Platform",
   "runtime-version": "26.08",
   "sdk": "org.freedesktop.Sdk",
@@ -11,8 +11,7 @@
     "--socket=fallback-x11",
     "--device=dri",
     "--talk-name=org.freedesktop.Notifications",
-    "--talk-name=com.system76.CosmicSettingsDaemon",
-    "--filesystem=xdg-config/cosmic:ro"
+    "--talk-name=com.system76.CosmicSettingsDaemon"
   ],
   "modules": [
     {
@@ -28,9 +27,9 @@
         "cargo --offline fetch --manifest-path Cargo.toml --verbose",
         "cargo --offline build --release --verbose",
         "install -Dm0755 target/release/cosmic-applet-moon /app/bin/cosmic-applet-moon",
-        "install -Dm0644 assets/io.github.gavril_amarant.cosmic-applet-moon.desktop /app/share/applications/io.github.gavril_amarant.cosmic-applet-moon.desktop",
-        "install -Dm0644 assets/io.github.gavril_amarant.cosmic-applet-moon.metainfo.xml /app/share/metainfo/io.github.gavril_amarant.cosmic-applet-moon.metainfo.xml",
-        "install -Dm0644 assets/icons/app-icon-128.png /app/share/icons/hicolor/128x128/apps/io.github.gavril_amarant.cosmic-applet-moon.png"
+        "install -Dm0644 assets/io.github.gavril_amarant.cosmic-ext-applet-moon.desktop /app/share/applications/io.github.gavril_amarant.cosmic-ext-applet-moon.desktop",
+        "install -Dm0644 assets/io.github.gavril_amarant.cosmic-ext-applet-moon.metainfo.xml /app/share/metainfo/io.github.gavril_amarant.cosmic-ext-applet-moon.metainfo.xml",
+        "install -Dm0644 assets/icons/app-icon-128.png /app/share/icons/hicolor/128x128/apps/io.github.gavril_amarant.cosmic-ext-applet-moon.png"
       ],
       "sources": [
         {

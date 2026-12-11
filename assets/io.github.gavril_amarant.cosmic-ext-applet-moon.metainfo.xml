@@ -10,7 +10,7 @@
       </description>
     </release>
   </releases>  
-  <id>io.github.gavril_amarant.cosmic-applet-moon</id>
+  <id>io.github.gavril_amarant.cosmic-ext-applet-moon</id>
   <icon type="remote" width="128" height="128">https://raw.githubusercontent.com/gavril-amarant/cosmic-applet-moon/main/assets/icons/app-icon-128.png</icon>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT</project_license>
@@ -23,7 +23,7 @@
       moon events, and local moon/sun rise and set times.
     </p>
   </description>
-  <launchable type="desktop-id">io.github.gavril_amarant.cosmic-applet-moon.desktop</launchable>
+  <launchable type="desktop-id">io.github.gavril_amarant.cosmic-ext-applet-moon.desktop</launchable>
   <url type="homepage">https://github.com/gavril-amarant/cosmic-applet-moon?tab=readme-ov-file#readme-ov-file</url>
   <screenshots>
     <screenshot>
