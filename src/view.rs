@@ -109,6 +109,7 @@ pub fn view_popup<'a>(
     notifications_enabled: bool,
     notify_days: u32,
     notify_hours: u32,
+    strip_rel_x: f32,
 ) -> cosmic::Element<'a, Msg> {
 
     let p = &info.phase;
@@ -163,7 +164,7 @@ pub fn view_popup<'a>(
         .spacing(8)
         .align_y(cosmic::iced::Alignment::Center),
         cosmic::iced::widget::rule::horizontal(2),
-        build_lunation_strip(info.day, all_icons),        
+        build_lunation_strip(info.day, all_icons, strip_rel_x),        
         cosmic::iced::widget::rule::horizontal(2),
         cosmic::iced::widget::row![
             cosmic::iced::widget::column![
@@ -271,6 +272,7 @@ pub fn view_popup<'a>(
 fn build_lunation_strip<'a>(
     current_day: usize,
     all_icons: &'a [Handle],
+    strip_rel_x: f32,
 ) -> cosmic::Element<'a, Msg> {
     let items: Vec<cosmic::Element<'a, Msg>> = all_icons
         .iter()
@@ -309,6 +311,7 @@ fn build_lunation_strip<'a>(
 
     let strip_row = cosmic::iced::widget::row(items)
         .spacing(4)
+        .padding([0, 6, 0, 2])
         .align_y(cosmic::iced::Alignment::Center);
 
     let scroller = cosmic::widget::scrollable(strip_row)
@@ -319,19 +322,22 @@ fn build_lunation_strip<'a>(
         .on_scroll(Msg::StripScrolled)
         .width(cosmic::iced::Length::Fill);
 
+    let can_scroll_left = strip_rel_x > 0.01;
+    let can_scroll_right = strip_rel_x < 0.99;
+
     let left_btn = cosmic::widget::button::icon(
         cosmic::widget::icon::from_name("go-previous-symbolic"),
     )
     .icon_size(14)
     .padding(4)
-    .on_press(Msg::ScrollStripLeft);
+    .on_press_maybe(can_scroll_left.then_some(Msg::ScrollStripLeft));
 
     let right_btn = cosmic::widget::button::icon(
         cosmic::widget::icon::from_name("go-next-symbolic"),
     )
     .icon_size(14)
     .padding(4)
-    .on_press(Msg::ScrollStripRight);
+    .on_press_maybe(can_scroll_right.then_some(Msg::ScrollStripRight));
 
     cosmic::iced::widget::row![left_btn, scroller, right_btn]
         .spacing(4)

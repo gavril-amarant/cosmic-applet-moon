@@ -26,6 +26,7 @@ pub enum Msg {
     ScrollStripLeft,
     ScrollStripRight,
     StripScrolled(scrollable::Viewport),
+    ScrollStripToCurrent,
 }
 
 pub struct MoonApplet {
@@ -40,6 +41,8 @@ pub struct MoonApplet {
     pub city_search: String,
     pub all_cities: Vec<CityEntry>,
     pub strip_offset_x: f32,    
+    pub strip_rel_x: f32,
+    pub strip_max_x: f32,
 }
 
 
@@ -79,6 +82,9 @@ impl cosmic::Application for MoonApplet {
             city_search: String::new(),
             all_cities,
             strip_offset_x: 0.0,
+            strip_rel_x: 0.0,
+            strip_max_x: 500.0,
+
         };
         let notify_task = app.check_moon_notifications();
 
@@ -105,6 +111,7 @@ impl cosmic::Application for MoonApplet {
                     self.config.notifications_enabled,
                     self.config.notify_days,
                     self.config.notify_hours,
+                    self.strip_rel_x,
                 ))
                 .max_width(580.0)
                 .into()
@@ -163,11 +170,6 @@ impl cosmic::Application for MoonApplet {
                     return cosmic::surface::surface_task(destroy_popup(p));
                 }
 
-                // Calculate relative horizontal offset (0.0 = day 1, 1.0 = day 29)
-                // Centering slightly so the active moon isn't stuck on the far edge
-                let progress = ((self.info.day.saturating_sub(1)) as f32 / 28.0).clamp(0.0, 1.0);
-
-
                 let open_task =  cosmic::surface::surface_task(app_popup(
 
                     |_| Default::default(),
@@ -192,14 +194,16 @@ impl cosmic::Application for MoonApplet {
                     },
                     None,
                 ));
-                let scroll_task = scrollable::snap_to(
-                    lunation_scroll_id(),
-                    RelativeOffset {
-                        x: Some(progress),
-                        y: None,
+                let delay_scroll_task = Task::perform(
+                    async {
+                        tokio::time::sleep(std::time::Duration::from_millis(30)).await;
                     },
+
+                    |_| cosmic::Action::App(Msg::ScrollStripToCurrent),
                 );
-                return Task::batch([open_task, scroll_task]);
+
+                return Task::batch([open_task, delay_scroll_task]);
+
             }
             // Msg::Surface(action) => {
             //     return cosmic::surface::surface_task(action);
@@ -215,7 +219,16 @@ impl cosmic::Application for MoonApplet {
             }
 
             Msg::StripScrolled(viewport) => {
-                self.strip_offset_x = viewport.absolute_offset().x;
+                let abs_x = viewport.absolute_offset().x;
+                let rel_x = viewport.relative_offset().x;
+
+                self.strip_offset_x = abs_x;
+                self.strip_rel_x = rel_x;
+
+                // Derive exact max scrollable pixels whenever rel_x > 0
+                if rel_x > 0.01 {
+                    self.strip_max_x = abs_x / rel_x;
+                }
             }
             Msg::ScrollStripLeft => {
                 self.strip_offset_x = (self.strip_offset_x - 130.0).max(0.0);
@@ -228,8 +241,7 @@ impl cosmic::Application for MoonApplet {
                 );
             }
             Msg::ScrollStripRight => {
-                // Max offset for 29 items (~754px total) inside a ~340px container
-                self.strip_offset_x = (self.strip_offset_x + 130.0).min(420.0);
+                self.strip_offset_x = (self.strip_offset_x + 130.0).min(self.strip_max_x);
                 return scrollable::scroll_to(
                     lunation_scroll_id(),
                     AbsoluteOffset {
@@ -238,6 +250,21 @@ impl cosmic::Application for MoonApplet {
                     },
                 );
             }
+
+            Msg::ScrollStripToCurrent => {
+                // Keep days 1..=6 at 0.0 (far left), days 24..=29 at 1.0 (far right),
+                // and smoothly center everything in between (days 7..=23)
+                let progress = ((self.info.day.saturating_sub(6)) as f32 / 18.0).clamp(0.0, 1.0);
+
+                return scrollable::snap_to(
+                    lunation_scroll_id(),
+                    RelativeOffset {
+                        x: Some(progress),
+                        y: None,
+                    },
+                );
+            }
+
 
         }
         Task::none()

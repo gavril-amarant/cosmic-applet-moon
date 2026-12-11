@@ -927,6 +927,7 @@ dependencies = [
  "open",
  "ron",
  "serde",
+ "tokio",
  "zbus 6.2.1",
 ]
 
