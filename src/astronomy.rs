@@ -90,10 +90,11 @@ impl MoonInfo {
         let illumination = phase_data.fraction_illuminated * 100.0;
         let growing = phase_data.fraction_of_lunation < 0.5;
         let day = (phase_data.age.round() as usize).clamp(1, 29);
-        let next_state = if growing {
-            "Full Moon in:"
-        } else {
-            "New Moon in:"
+        let next_state = match phase_data.phase.name.as_str() {
+            "Full Moon" => "100% Full in:",
+            "New Moon" => "0% Light in:",
+            _ if growing => "Full Moon in:",
+            _ => "New Moon in:",
         };
         let next_state_tooltip = if growing {
             "Time left until 100% illumination"
