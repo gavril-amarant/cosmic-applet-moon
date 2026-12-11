@@ -7,6 +7,8 @@ use crate::location_utils::{CityEntry, all_cities};
 use crate::view::{view_panel, view_popup};
 use crate::utils::{get_moon_phase_image, APP_ID};
 use cosmic::surface::action::{app_popup, destroy_popup};
+use cosmic::iced::widget::scrollable::{self, AbsoluteOffset, RelativeOffset};
+
 
 #[derive(Debug, Clone)]
 pub enum Msg {
@@ -21,6 +23,9 @@ pub enum Msg {
     SelectNotifyDays(usize),
     SelectNotifyHours(usize),
     OpenUrl(String),
+    ScrollStripLeft,
+    ScrollStripRight,
+    StripScrolled(scrollable::Viewport),
 }
 
 pub struct MoonApplet {
@@ -28,11 +33,13 @@ pub struct MoonApplet {
     pub popup: Option<Id>,
     pub info: MoonInfo,
     pub icon: cosmic::iced::widget::image::Handle,
+    pub all_phase_icons: Vec<cosmic::iced::widget::image::Handle>,
     pub config_handler: Option<cosmic::cosmic_config::Config>,
     pub config: crate::config::MoonConfig,
     pub city_picker_open: bool,
     pub city_search: String,
-    pub all_cities: Vec<CityEntry>,    
+    pub all_cities: Vec<CityEntry>,
+    pub strip_offset_x: f32,    
 }
 
 
@@ -51,7 +58,12 @@ impl cosmic::Application for MoonApplet {
     fn init(core: Core, _flags: ()) -> (Self, Task<Action<Msg>>) {
         let (config_handler, config) = crate::config::MoonConfig::load(APP_ID);
         let info = MoonInfo::compute(config.manual_tz.as_deref());
-        let icon = get_moon_phase_image(info.day);
+
+        let all_phase_icons: Vec<_> = (1..=29)
+            .map(get_moon_phase_image)
+            .collect();
+        let icon = all_phase_icons[info.day - 1].clone();
+
         let all_cities = all_cities();
         
 
@@ -60,11 +72,13 @@ impl cosmic::Application for MoonApplet {
             popup: None,
             info,
             icon,
+            all_phase_icons,
             config_handler,
             config,
             city_picker_open: false,
             city_search: String::new(),
             all_cities,
+            strip_offset_x: 0.0,
         };
         let notify_task = app.check_moon_notifications();
 
@@ -83,6 +97,7 @@ impl cosmic::Application for MoonApplet {
                 .popup_container(view_popup(
                     &self.info,
                     &self.icon,
+                    &self.all_phase_icons,
                     self.city_picker_open,
                     &self.city_search,
                     &self.all_cities,
@@ -118,7 +133,7 @@ impl cosmic::Application for MoonApplet {
             }            
             Msg::Tick => {
                 self.info = MoonInfo::compute(self.config.manual_tz.as_deref());
-                self.icon = get_moon_phase_image(self.info.day);
+                self.icon = self.all_phase_icons[self.info.day - 1].clone();
                 return self.check_moon_notifications();
             }
             Msg::ToggleCityPicker => {
@@ -134,7 +149,7 @@ impl cosmic::Application for MoonApplet {
                 self.city_picker_open = false;
                 self.city_search.clear();
                 self.info = MoonInfo::compute(self.config.manual_tz.as_deref());
-                self.icon = get_moon_phase_image(self.info.day);
+                self.icon = self.all_phase_icons[self.info.day - 1].clone();
             }      
             Msg::ToggleNotifications(enabled) => {
                 self.config.notifications_enabled = enabled;
@@ -148,7 +163,12 @@ impl cosmic::Application for MoonApplet {
                     return cosmic::surface::surface_task(destroy_popup(p));
                 }
 
-                return cosmic::surface::surface_task(app_popup(
+                // Calculate relative horizontal offset (0.0 = day 1, 1.0 = day 29)
+                // Centering slightly so the active moon isn't stuck on the far edge
+                let progress = ((self.info.day.saturating_sub(1)) as f32 / 28.0).clamp(0.0, 1.0);
+
+
+                let open_task =  cosmic::surface::surface_task(app_popup(
 
                     |_| Default::default(),
                     |app: &mut Self| {
@@ -172,6 +192,14 @@ impl cosmic::Application for MoonApplet {
                     },
                     None,
                 ));
+                let scroll_task = scrollable::snap_to(
+                    lunation_scroll_id(),
+                    RelativeOffset {
+                        x: Some(progress),
+                        y: None,
+                    },
+                );
+                return Task::batch([open_task, scroll_task]);
             }
             // Msg::Surface(action) => {
             //     return cosmic::surface::surface_task(action);
@@ -185,6 +213,32 @@ impl cosmic::Application for MoonApplet {
             Msg::OpenUrl(url) => {
                 let _ = open::that(&url);
             }
+
+            Msg::StripScrolled(viewport) => {
+                self.strip_offset_x = viewport.absolute_offset().x;
+            }
+            Msg::ScrollStripLeft => {
+                self.strip_offset_x = (self.strip_offset_x - 130.0).max(0.0);
+                return scrollable::scroll_to(
+                    lunation_scroll_id(),
+                    AbsoluteOffset {
+                        x: Some(self.strip_offset_x),
+                        y: None,
+                    },
+                );
+            }
+            Msg::ScrollStripRight => {
+                // Max offset for 29 items (~754px total) inside a ~340px container
+                self.strip_offset_x = (self.strip_offset_x + 130.0).min(420.0);
+                return scrollable::scroll_to(
+                    lunation_scroll_id(),
+                    AbsoluteOffset {
+                        x: Some(self.strip_offset_x),
+                        y: None,
+                    },
+                );
+            }
+
         }
         Task::none()
     }
@@ -298,3 +352,7 @@ async fn send_desktop_notification(summary: String, body: String, icon_bytes: &'
         .await;
 }
 
+// Define a static ID for the lunation strip scrollable
+pub fn lunation_scroll_id() -> cosmic::iced::widget::Id {
+    cosmic::iced::widget::Id::new("lunation-strip-scroll")
+}

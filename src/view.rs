@@ -3,7 +3,8 @@ use crate::astronomy::{MoonInfo};
 use crate::utils::{APP_HOMEPAGE, APP_VERSION, format_age, format_in_tz};
 use crate::moon_applet::Msg;
 use crate::location_utils::CityEntry;
-
+use cosmic::iced::widget::scrollable::{Direction, Scrollbar};
+use crate::moon_applet::lunation_scroll_id;
 
 
 // ── Reusable widgets ─────────────────────────────────────────
@@ -100,6 +101,7 @@ fn build_city_picker<'a>(
 pub fn view_popup<'a>(
     info: &'a MoonInfo,
     icon: &'a Handle,
+    all_icons: &'a [Handle],
     city_picker_open: bool,
     city_search: &'a str,
     all_cities: &'a [CityEntry],
@@ -156,28 +158,12 @@ pub fn view_popup<'a>(
                     cosmic::widget::text(info.next_state_tooltip).size(10.0),
                     cosmic::widget::tooltip::Position::Top,
                 )
-                // .style(|_theme| cosmic::widget::popover::Style {
-                //     background: Some(cosmic::iced::Background::Color(
-                //         cosmic::iced::Color::from_rgb(0.15, 0.15, 0.15),
-                //     )),
-                //     text_color: Some(cosmic::iced::Color::WHITE),
-                //     ..Default::default()
-                // })
-                
-                // .style(|theme| {
-                //     let cosmic = theme.cosmic();
-                //     cosmic::widget::popover::Style {
-                //         background: Some(cosmic::iced::Background::Color(
-                //             cosmic::iced::Color::from(cosmic.background(true).base),
-                //         )),
-                //         text_color: Some(cosmic::iced::Color::from(cosmic.background(true).on)),
-                //         ..Default::default()
-                //     }
-                // }),
             ]
         ]
         .spacing(8)
         .align_y(cosmic::iced::Alignment::Center),
+        cosmic::iced::widget::rule::horizontal(2),
+        build_lunation_strip(info.day, all_icons),        
         cosmic::iced::widget::rule::horizontal(2),
         cosmic::iced::widget::row![
             cosmic::iced::widget::column![
@@ -281,3 +267,77 @@ pub fn view_popup<'a>(
 
     content.into()
 }
+
+fn build_lunation_strip<'a>(
+    current_day: usize,
+    all_icons: &'a [Handle],
+) -> cosmic::Element<'a, Msg> {
+    let items: Vec<cosmic::Element<'a, Msg>> = all_icons
+        .iter()
+        .enumerate()
+        .map(|(idx, handle)| {
+            let day = idx + 1;
+            let is_current = day == current_day;
+
+            let img = cosmic::widget::image(handle.clone())
+                .width(18)
+                .height(18);
+
+            let cell = cosmic::widget::container(img)
+                .padding(2)
+                .style(move |theme: &cosmic::Theme| {
+                    let mut style = cosmic::iced::widget::container::Style::default();
+                    if is_current {
+                        let accent = theme.cosmic().accent_color();
+                        style.border = cosmic::iced::Border {
+                            color: accent.into(),
+                            width: 1.5,
+                            radius: 4.0.into(),
+                        };
+                    }
+                    style
+                });
+
+            cosmic::widget::tooltip(
+                cell,
+                cosmic::widget::text(format!("Day {}", day)).size(10.0),
+                cosmic::widget::tooltip::Position::Top,
+            )
+            .into()
+        })
+        .collect();
+
+    let strip_row = cosmic::iced::widget::row(items)
+        .spacing(4)
+        .align_y(cosmic::iced::Alignment::Center);
+
+    let scroller = cosmic::widget::scrollable(strip_row)
+        .id(lunation_scroll_id())
+        .direction(Direction::Horizontal(
+            Scrollbar::new().width(0).scroller_width(0),
+        ))
+        .on_scroll(Msg::StripScrolled)
+        .width(cosmic::iced::Length::Fill);
+
+    let left_btn = cosmic::widget::button::icon(
+        cosmic::widget::icon::from_name("go-previous-symbolic"),
+    )
+    .icon_size(14)
+    .padding(4)
+    .on_press(Msg::ScrollStripLeft);
+
+    let right_btn = cosmic::widget::button::icon(
+        cosmic::widget::icon::from_name("go-next-symbolic"),
+    )
+    .icon_size(14)
+    .padding(4)
+    .on_press(Msg::ScrollStripRight);
+
+    cosmic::iced::widget::row![left_btn, scroller, right_btn]
+        .spacing(4)
+        .align_y(cosmic::iced::Alignment::Center)
+        .width(cosmic::iced::Length::Fill)
+        .into()
+}
+
+
