@@ -366,7 +366,7 @@ async fn send_desktop_notification(summary: String, body: String, icon_bytes: &'
             Some("org.freedesktop.Notifications"),
             "Notify",
             &(
-                "Cosmic Moon Applet",
+                "Moon Phase",
                 0u32,
                 "",
                 summary.as_str(),
