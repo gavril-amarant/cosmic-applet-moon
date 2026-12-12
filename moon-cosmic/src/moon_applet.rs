@@ -2,10 +2,11 @@ use cosmic::app::Core;
 use cosmic::iced::Limits;
 use cosmic::iced::window::Id;
 use cosmic::{Action, Element, Task};
-use crate::astronomy::MoonInfo;
-use crate::location_utils::{CityEntry, all_cities};
+use moon_core::astronomy::MoonInfo;
+use moon_core::config::MoonConfig;
+use moon_core::location_utils::{CityEntry, all_cities};
 use crate::view::{view_panel, view_popup};
-use crate::utils::{get_moon_phase_image, APP_ID};
+use moon_core::utils::{APP_ID, format_in_tz, format_age, get_moon_phase_bytes};
 use cosmic::surface::action::{app_popup, destroy_popup};
 use cosmic::iced::widget::scrollable::{self, AbsoluteOffset, RelativeOffset};
 
@@ -35,8 +36,7 @@ pub struct MoonApplet {
     pub info: MoonInfo,
     pub icon: cosmic::iced::widget::image::Handle,
     pub all_phase_icons: Vec<cosmic::iced::widget::image::Handle>,
-    pub config_handler: Option<cosmic::cosmic_config::Config>,
-    pub config: crate::config::MoonConfig,
+    pub config: MoonConfig,
     pub city_picker_open: bool,
     pub city_search: String,
     pub all_cities: Vec<CityEntry>,
@@ -59,7 +59,7 @@ impl cosmic::Application for MoonApplet {
     fn core_mut(&mut self) -> &mut Core { &mut self.core }
 
     fn init(core: Core, _flags: ()) -> (Self, Task<Action<Msg>>) {
-        let (config_handler, config) = crate::config::MoonConfig::load(APP_ID);
+        let config = MoonConfig::load(APP_ID);
         let info = MoonInfo::compute(config.manual_tz.as_deref());
 
         let all_phase_icons: Vec<_> = (1..=29)
@@ -76,7 +76,6 @@ impl cosmic::Application for MoonApplet {
             info,
             icon,
             all_phase_icons,
-            config_handler,
             config,
             city_picker_open: false,
             city_search: String::new(),
@@ -152,7 +151,7 @@ impl cosmic::Application for MoonApplet {
             }
             Msg::SelectCity(tz_opt) => {
                 self.config.manual_tz = tz_opt;
-                self.config.save(self.config_handler.as_ref());
+                self.config.save();
                 self.city_picker_open = false;
                 self.city_search.clear();
                 self.info = MoonInfo::compute(self.config.manual_tz.as_deref());
@@ -280,7 +279,12 @@ impl cosmic::Application for MoonApplet {
     
 }   
 
+fn get_moon_phase_image(day: usize) -> cosmic::iced::widget::image::Handle {
+    cosmic::iced::widget::image::Handle::from_bytes(moon_core::utils::get_moon_phase_bytes(day))
+}
+
 impl MoonApplet {
+
     fn check_moon_notifications(&mut self) -> Task<Action<Msg>> {
         let total_lead_hours = (self.config.notify_days * 24 + self.config.notify_hours) as f64;
         if !self.config.notifications_enabled || total_lead_hours <= 0.0 {
@@ -305,18 +309,18 @@ impl MoonApplet {
                 );
 
                 if self.config.last_notified_event.as_deref() != Some(&event_key) {
-                    let local_time = crate::utils::format_in_tz(utc_str, &self.info.tz_name);
+                    let local_time = format_in_tz(utc_str, &self.info.tz_name);
                     let summary = format!("Upcoming {}", label);
                     let body = format!(
                         "{} occurs in {} ({}).",
                         label,
-                        crate::utils::format_age(target_jd - now_jd),
+                        format_age(target_jd - now_jd),
                         local_time
                     );
 
-                    self.config.set_notified(self.config_handler.as_ref(), event_key);
+                    self.config.set_notified(event_key);
 
-                    let icon_bytes = crate::utils::get_moon_phase_bytes(self.info.day);
+                    let icon_bytes = get_moon_phase_bytes(self.info.day);
 
                     return Task::future(async move {
                         send_desktop_notification(summary, body, icon_bytes).await;

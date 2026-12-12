@@ -1,8 +1,8 @@
 use cosmic::iced::widget::image::Handle;
-use crate::astronomy::{MoonInfo};
-use crate::utils::{APP_HOMEPAGE, APP_VERSION, format_age, format_in_tz};
+use moon_core::astronomy::{MoonInfo};
+use moon_core::utils::{APP_HOMEPAGE, APP_VERSION, format_age, format_in_tz};
 use crate::moon_applet::Msg;
-use crate::location_utils::CityEntry;
+use moon_core::location_utils::CityEntry;
 use cosmic::iced::widget::scrollable::{Direction, Scrollbar};
 use crate::moon_applet::lunation_scroll_id;
 

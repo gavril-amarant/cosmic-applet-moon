@@ -14,9 +14,12 @@ deps:
         esac
     done
     echo "Unsupported: $ID" && exit 1
-    
+
 build: deps
-    cargo build --release
+    cargo build --release -p {{name}}
+
+build-windows:
+    cargo build --release --manifest-path moon-windows/Cargo.toml --target x86_64-pc-windows-gnu
 
 install: build
     install -Dm0755 target/release/{{name}} ~/.local/bin/{{name}}

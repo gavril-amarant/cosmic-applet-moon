@@ -1,9 +1,7 @@
-use cosmic::cosmic_config::{self, cosmic_config_derive::CosmicConfigEntry, Config, CosmicConfigEntry};
 use serde::{Deserialize, Serialize};
+use std::path::PathBuf;
 
-
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, CosmicConfigEntry)]
-#[version = 1]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct MoonConfig {
     /// `None` = automatic OS timezone detection; `Some("Europe/Bucharest")` = manual override.
     pub manual_tz: Option<String>,
@@ -33,21 +31,16 @@ impl Default for MoonConfig {
 }
 
 impl MoonConfig {
-    fn file_path(app_id: &str) -> Option<std::path::PathBuf> {
-        let base = std::env::var_os("XDG_CONFIG_HOME")
-            .map(std::path::PathBuf::from)
-            .or_else(|| {
-                std::env::var_os("HOME").map(|h| std::path::PathBuf::from(h).join(".config"))
-            })?;
-        Some(base.join("cosmic").join(app_id).join("v1").join("settings.ron"))
+    fn file_path(app_id: &str) -> Option<PathBuf> {
+        // Maps to ~/.config/ on Linux and %APPDATA%\ on Windows
+        dirs::config_dir().map(|base| base.join(app_id).join("settings.ron"))
     }
 
-    pub fn load(app_id: &str) -> (Option<Config>, Self) {
-        let config = Self::file_path(app_id)
+    pub fn load(app_id: &str) -> Self {
+        Self::file_path(app_id)
             .and_then(|p| std::fs::read_to_string(p).ok())
             .and_then(|s| ron::from_str(&s).ok())
-            .unwrap_or_default();
-        (None, config)
+            .unwrap_or_default()
     }
 
     pub fn persist(&self, app_id: &str) {
@@ -61,12 +54,18 @@ impl MoonConfig {
         }
     }
 
-    pub fn set_notified(&mut self, _handler: Option<&Config>, event_key: String) {
+    pub fn set_notified(&mut self, event_key: String) {
         self.last_notified_event = Some(event_key);
         self.persist(crate::utils::APP_ID);
     }
 
-    pub fn save(&mut self, _handler: Option<&Config>) {
+    pub fn save(&mut self) {
         self.persist(crate::utils::APP_ID);
     }
+}
+
+pub fn has_saved_config(app_id: &str) -> bool {
+    dirs::config_dir()
+        .map(|base| base.join(app_id).join("settings.ron").exists())
+        .unwrap_or(false)
 }

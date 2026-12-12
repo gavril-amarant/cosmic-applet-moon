@@ -25,7 +25,7 @@
       },
       "build-commands": [
         "cargo --offline fetch --manifest-path Cargo.toml --verbose",
-        "cargo --offline build --release --verbose",
+        "cargo --offline build --release -p cosmic-applet-moon --verbose",
         "install -Dm0755 target/release/cosmic-applet-moon /app/bin/cosmic-applet-moon",
         "install -Dm0644 assets/io.github.gavril_amarant.cosmic-ext-applet-moon.desktop /app/share/applications/io.github.gavril_amarant.cosmic-ext-applet-moon.desktop",
         "install -Dm0644 assets/io.github.gavril_amarant.cosmic-ext-applet-moon.metainfo.xml /app/share/metainfo/io.github.gavril_amarant.cosmic-ext-applet-moon.metainfo.xml",
@@ -36,7 +36,7 @@
           "type": "git",
           "url": "https://github.com/gavril-amarant/cosmic-applet-moon.git",
           "commit": "???9b94aae226d47cc9a06f7e7c368883862af187f9???TBD",
-          "tag": "v1.1.1"
+          "tag": "v1.1.3"
         },
         "cargo-sources.json"
       ]

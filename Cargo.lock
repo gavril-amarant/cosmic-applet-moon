@@ -924,6 +924,7 @@ dependencies = [
  "iana-time-zone",
  "image",
  "libcosmic",
+ "moon-core",
  "open",
  "ron",
  "serde",
@@ -952,7 +953,7 @@ dependencies = [
  "atomicwrites",
  "cosmic-config-derive",
  "cosmic-settings-daemon-zbus",
- "dirs",
+ "dirs 7.0.0",
  "futures-util",
  "iced_futures",
  "known-folders",
@@ -1089,7 +1090,7 @@ dependencies = [
  "almost",
  "configparser",
  "cosmic-config",
- "dirs",
+ "dirs 7.0.0",
  "hex_color",
  "iced_core",
  "palette",
@@ -1287,6 +1288,15 @@ dependencies = [
  "block-buffer",
  "const-oid",
  "crypto-common",
+]
+
+[[package]]
+name = "dirs"
+version = "6.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c3e8aa94d75141228480295a7d0e7feb620b1a5ad9f12bc40be62411e38cce4e"
+dependencies = [
+ "dirs-sys",
 ]
 
 [[package]]
@@ -3218,6 +3228,18 @@ dependencies = [
  "log",
  "wasi",
  "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "moon-core"
+version = "1.1.3"
+dependencies = [
+ "chrono",
+ "chrono-tz",
+ "dirs 6.0.0",
+ "iana-time-zone",
+ "ron",
+ "serde",
 ]
 
 [[package]]

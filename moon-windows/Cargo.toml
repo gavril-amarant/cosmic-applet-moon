@@ -1,0 +1,29 @@
+[package]
+name = "moon-windows"
+version = "1.1.3"
+edition = "2024"
+build = "build.rs"
+
+[dependencies]
+chrono = "0.4"
+moon-core = { path = "../moon-core" }
+iced = { version = "0.13", features = ["tokio", "image", "multi-window"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+notify-rust = "4"
+open = "5.4.5"
+tray-icon = "0.19"
+
+[build-dependencies]
+image = { version = "0.25", default-features = false, features = ["png", "ico"] }
+winresource = "0.1"
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.52"
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+# Keeps moon-windows isolated from the root Linux Cargo.lock
+[workspace]

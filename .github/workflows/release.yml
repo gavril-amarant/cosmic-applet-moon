@@ -15,11 +15,12 @@ permissions:
   contents: write
 
 jobs:
-  build-and-publish:
+  meta:
     runs-on: ubuntu-24.04
+    outputs:
+      tag: ${{ steps.meta.outputs.tag }}
+      deb_ver: ${{ steps.meta.outputs.deb_ver }}
     steps:
-      - uses: actions/checkout@v4
-
       - name: Determine release version
         id: meta
         run: |
@@ -35,6 +36,12 @@ jobs:
           fi
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
           echo "deb_ver=${DEB_VER}" >> "$GITHUB_OUTPUT"
+
+  build-and-publish-linux:
+    needs: meta
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
 
       - name: Install build & packaging tools
         run: |
@@ -52,13 +59,13 @@ jobs:
 
       - name: Build .deb package
         run: |
-          cargo deb --deb-version "${{ steps.meta.outputs.deb_ver }}"
+          cargo deb -p cosmic-applet-moon --deb-version "${{ needs.meta.outputs.deb_ver }}"
           cp target/debian/cosmic-applet-moon_*_amd64.deb target/debian/cosmic-applet-moon_amd64.deb
 
-      - name: Upload to GitHub Release
+      - name: Upload Linux .deb to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ steps.meta.outputs.tag }}
+          tag_name: ${{ needs.meta.outputs.tag }}
           files: target/debian/*.deb
 
       - name: Prepare APT & AppStream repository
@@ -73,13 +80,9 @@ jobs:
           mkdir -p apt-repo/dists/stable/main/dep11
           mkdir -p pkg-extract
 
-          # Copy only the versioned .deb into pool/main
-          cp target/debian/cosmic-applet-moon_${{ steps.meta.outputs.deb_ver }}*_amd64.deb apt-repo/pool/main/
-
-          # Export public GPG key for users
+          cp target/debian/cosmic-applet-moon_${{ needs.meta.outputs.deb_ver }}*_amd64.deb apt-repo/pool/main/
           gpg --armor --export "$GPG_KEY_ID" > apt-repo/public.gpg
 
-          # Extract .deb contents so appstreamcli can compose COSMIC Store YAML catalog & icons
           dpkg-deb -x apt-repo/pool/main/*.deb pkg-extract/
           mkdir -p appstream-out
           appstreamcli compose \
@@ -88,29 +91,21 @@ jobs:
             --result-root=appstream-out \
             pkg-extract/
 
-          ls -laR appstream-out/
-
-          # Convert composed XML catalog into Ubuntu/Pop!_OS DEP-11 YAML (Components-amd64.yml.gz)
           appstreamcli convert \
             appstream-out/usr/share/swcatalog/xml/cosmic-applet-moon.xml.gz \
             appstream-out/Components-amd64.yml
 
-          # Inject Origin and Package fields required by APT / COSMIC Store
           sed -i "/^Version: '1.0'/a Origin: cosmic-applet-moon" appstream-out/Components-amd64.yml
           sed -i "/^Type: desktop-application/a Package: cosmic-applet-moon" appstream-out/Components-amd64.yml
           gzip -9 -c appstream-out/Components-amd64.yml > apt-repo/dists/stable/main/dep11/Components-amd64.yml.gz
 
-
-          # Package composed icons into icons-128x128.tar.gz and icons-64x64.tar.gz
           tar -czf apt-repo/dists/stable/main/dep11/icons-128x128.tar.gz -C appstream-out/usr/share/swcatalog/icons/cosmic-applet-moon/128x128 .
           tar -czf apt-repo/dists/stable/main/dep11/icons-64x64.tar.gz -C appstream-out/usr/share/swcatalog/icons/cosmic-applet-moon/64x64 .
 
-          # Generate Packages & Packages.gz
           cd apt-repo
           dpkg-scanpackages --arch amd64 pool/main > dists/stable/main/binary-amd64/Packages
           gzip -k -f dists/stable/main/binary-amd64/Packages
 
-          # Generate signed Release & InRelease
           cat <<EOF > dists/stable/Release
           Origin: cosmic-applet-moon
           Label: cosmic-applet-moon
@@ -125,12 +120,11 @@ jobs:
           gpg --batch --yes --default-key "$GPG_KEY_ID" -abs -o dists/stable/Release.gpg dists/stable/Release
           gpg --batch --yes --default-key "$GPG_KEY_ID" --clearsign -o dists/stable/InRelease dists/stable/Release
 
-          # Simple landing page
           cat <<EOF > index.html
           <!doctype html>
           <html><body>
           <h1>Moon Phase for COSMIC DE APT Repository</h1>
-          <p>See <a href="https://github.com/gavril-amarant/cosmic-applet-moon?tab=readme-ov-file#readme-ov-file">Moon Phase Homepage</a> for installation instructions.</p>
+          <p>See <a href="https://github.com">Moon Phase Homepage</a> for installation instructions.</p>
           </body></html>
           EOF
 
@@ -139,3 +133,26 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./apt-repo
+
+  build-windows:
+    needs: meta
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+
+      - name: Build Windows binary
+        run: |
+          cargo build --release --manifest-path moon-windows/Cargo.toml
+          Copy-Item target\release\moon-windows.exe target\release\moon-phase-windows-x86_64.exe
+
+      - name: Upload Windows .exe to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.meta.outputs.tag }}
+          files: target/release/moon-phase-windows-x86_64.exe

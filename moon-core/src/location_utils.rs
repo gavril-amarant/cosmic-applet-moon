@@ -1,6 +1,6 @@
 
-const ZONE_TAB: &str = include_str!("../assets/zone1970.tab");
-const ISO3166_TAB: &str = include_str!("../assets/iso3166.tab");
+const ZONE_TAB: &str = include_str!("../../assets/zone1970.tab");
+const ISO3166_TAB: &str = include_str!("../../assets/iso3166.tab");
 
 
 

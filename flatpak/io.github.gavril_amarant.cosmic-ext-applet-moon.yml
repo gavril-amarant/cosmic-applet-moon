@@ -21,7 +21,7 @@ modules:
         CARGO_HOME: /run/build/cosmic-applet-moon/cargo
     build-commands:
       - cargo --offline fetch --manifest-path Cargo.toml --verbose
-      - cargo --offline build --release --verbose
+      - cargo --offline build --release -p cosmic-applet-moon --verbose
       - install -Dm0755 target/release/cosmic-applet-moon /app/bin/cosmic-applet-moon
       - install -Dm0644 assets/io.github.gavril_amarant.cosmic-ext-applet-moon.desktop /app/share/applications/io.github.gavril_amarant.cosmic-ext-applet-moon.desktop
       - install -Dm0644 assets/io.github.gavril_amarant.cosmic-ext-applet-moon.metainfo.xml /app/share/metainfo/io.github.gavril_amarant.cosmic-ext-applet-moon.metainfo.xml
