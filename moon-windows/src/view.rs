@@ -24,6 +24,23 @@ fn field_row<'a>(label: &'a str, value: String, width: f32) -> Element<'a, Msg> 
     .into()
 }
 
+fn tooltip_box<'a>(label: impl Into<String>) -> Element<'a, Msg> {
+    container(text(label.into()).size(11.0))
+        .padding([4, 8])
+        .style(|_theme| container::Style {
+            background: Some(Color::from_rgb8(20, 20, 24).into()),
+            text_color: Some(Color::from_rgb8(240, 240, 245)),
+            border: Border {
+                color: Color::from_rgb8(65, 65, 84),
+                width: 1.0,
+                radius: 6.0.into(),
+            },
+            ..Default::default()
+        })
+        .into()
+}
+
+
 fn build_event_rows(info: &MoonInfo) -> Vec<Element<'_, Msg>> {
     let now_str = chrono::Utc::now().format("%Y-%m-%dT%H:%M:%SZ").to_string();
     let c = &info.calendar;
@@ -132,12 +149,12 @@ pub fn view_popup<'a>(
                 ),
                 tooltip(
                     field_row("Moon Age:", format_age(p.age), 80.0),
-                    container(text("Time passed since the last New Moon").size(11.0)).padding(4),
+                    tooltip_box("Time passed since the last New Moon"),
                     tooltip::Position::Top,
                 ),
                 tooltip(
                     field_row(info.next_state, info.time_remaining.clone(), 80.0),
-                    container(text(info.next_state_tooltip).size(11.0)).padding(4),
+                    tooltip_box(info.next_state_tooltip),
                     tooltip::Position::Top,
                 )
             ]
@@ -301,7 +318,7 @@ fn build_lunation_strip<'a>(
 
             tooltip(
                 cell,
-                container(text(format!("Day {}", day)).size(11.0)).padding(3),
+                tooltip_box(format!("Day {}", day)),
                 tooltip::Position::Top,
             )
             .into()
