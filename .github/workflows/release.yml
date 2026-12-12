@@ -149,10 +149,11 @@ jobs:
       - name: Build Windows binary
         run: |
           cargo build --release --manifest-path moon-windows/Cargo.toml
-          Copy-Item target\release\moon-windows.exe target\release\moon-phase-windows-x86_64.exe
+          Copy-Item moon-windows\target\release\moon-windows.exe moon-windows\target\release\moon-phase-windows-x86_64.exe
 
       - name: Upload Windows .exe to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ needs.meta.outputs.tag }}
-          files: target/release/moon-phase-windows-x86_64.exe
+          files: moon-windows/target/release/moon-phase-windows-x86_64.exe
+
