@@ -7,7 +7,7 @@ members = [
 default-members = ["moon-cosmic"]
 
 [workspace.package]
-version = "1.1.6"
+version = "1.1.5"
 edition = "2024"
 homepage = "https://github.com/gavril-amarant/cosmic-applet-moon#readme-ov-file"
 
