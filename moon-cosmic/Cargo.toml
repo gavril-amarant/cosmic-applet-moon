@@ -38,3 +38,21 @@ assets = [
     ["../assets/io.github.gavril_amarant.cosmic-ext-applet-moon.metainfo.xml", "usr/share/metainfo/", "644"],
     ["../assets/icons/app-icon-128.png", "usr/share/icons/hicolor/128x128/apps/io.github.gavril_amarant.cosmic-ext-applet-moon.png", "644"],
 ]
+
+
+[package.metadata.generate-rpm]
+license = "MIT"
+packager = "Gavril Amarant"
+summary = "Moon Phase & Horizon Times Applet for COSMIC Desktop"
+description = """
+A lightweight, 100% offline panel applet for the COSMIC Desktop Environment \
+that displays lunar phases, illumination, and local moon/sun rise and set times."""
+group = "Applications/System"
+assets = [
+    { source = "../target/release/cosmic-applet-moon", dest = "/usr/bin/cosmic-applet-moon", mode = "755" },
+    { source = "../assets/io.github.gavril_amarant.cosmic-ext-applet-moon.desktop", dest = "/usr/share/applications/io.github.gavril_amarant.cosmic-ext-applet-moon.desktop", mode = "644" },
+    { source = "../assets/io.github.gavril_amarant.cosmic-ext-applet-moon.metainfo.xml", dest = "/usr/share/metainfo/io.github.gavril_amarant.cosmic-ext-applet-moon.metainfo.xml", mode = "644" },
+    { source = "../assets/icons/app-icon-128.png", dest = "/usr/share/icons/hicolor/128x128/apps/io.github.gavril_amarant.cosmic-ext-applet-moon.png", mode = "644" },
+    { source = "../LICENSE", dest = "/usr/share/licenses/cosmic-applet-moon/LICENSE", mode = "644", doc = true },
+]
+

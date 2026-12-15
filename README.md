@@ -1,6 +1,6 @@
-# Moon Phase (for Linux COSMIC Desktop & Windows)
+# Moon Phase
 
-A lightweight, 100% offline widget/applet for **Windows** and Linux ([COSMIC Desktop Environment](https://system76.com/cosmic)) that displays the current lunar phase, illumination, upcoming moon events, and local moon/sun rise and set times. I built this for myself since there was nothing out there free and simple to use. Enjoy.
+A lightweight, 100% offline widget/applet that displays the current lunar phase, illumination, upcoming moon events, and local moon/sun rise and set times. It works only on **Linux ([COSMIC Desktop Environment](https://system76.com/cosmic))** and **Microsoft Windows** 
 
 <p align="center">
   <img src="assets/screenshots/moon_icon.png" alt="Moon Phase in the top panel" width="620">
@@ -16,18 +16,21 @@ A lightweight, 100% offline widget/applet for **Windows** and Linux ([COSMIC Des
 
 ## Contents
 
-- [Contents](#contents)
 - [Features](#features)
-- [Windows Installation](#windows-installation)
-  - [Step 1 - Download \& Run the Widget](#step-1---download--run-the-widget)
-  - [Step 2 - Pin the Moon Icon to Your Taskbar](#step-2---pin-the-moon-icon-to-your-taskbar)
 - [Linux Installation for COSMIC Desktop](#linux-installation-for-cosmic-desktop)
   - [Step 1 - Install the Applet](#step-1---install-the-applet)
+    - [**Pop!\_OS / Ubuntu / Debian (`.deb`)**](#pop_os--ubuntu--debian-deb)
+    - [**Fedora / openSUSE (`.rpm`)**](#fedora--opensuse-rpm)
+    - [**Arch Linux**](#arch-linux)
   - [Step 2 - Show the Applet in Your Panel or Dock](#step-2---show-the-applet-in-your-panel-or-dock)
+- [Windows Installation **(`.exe`)**](#windows-installation-exe)
+  - [Step 1 - Download \& Run the Widget](#step-1---download--run-the-widget)
+  - [Step 2 - Pin the Moon Icon to Your Taskbar](#step-2---pin-the-moon-icon-to-your-taskbar)
 - [Uninstalling](#uninstalling)
   - [Windows:](#windows)
-  - [Pop!\_OS / Ubuntu / Debian (`.deb`):](#pop_os--ubuntu--debian-deb)
-  - [Fedora / Arch / Pop!\_OS / Ubuntu / Debian (`just install`):](#fedora--arch--pop_os--ubuntu--debian-just-install)
+  - [Pop!\_OS / Ubuntu / Debian:](#pop_os--ubuntu--debian)
+  - [Fedora / openSUSE:](#fedora--opensuse)
+  - [Arch:](#arch)
 - [Building from Source](#building-from-source)
   - [Dependencies](#dependencies)
   - [Build \& Install](#build--install)
@@ -44,36 +47,22 @@ A lightweight, 100% offline widget/applet for **Windows** and Linux ([COSMIC Des
 - **Intuitive Distance Metrics:** Displays Earth–Moon and Earth–Sun distances in kilometers as well as how many Moons, Earths, or Suns fit in the gap between them.
 - **Automatic or Manual Location:** Automatically detects your OS timezone and coordinates from bundled IANA timezone data (`zone1970.tab` & `iso3166.tab`), or lets you search and select any city worldwide in its own local timezone.
 
-## Windows Installation
-
-### Step 1 - Download & Run the Widget
-1. Download **[moon-phase-windows-x86_64.exe](https://github.com/gavril-amarant/cosmic-applet-moon/releases/latest/download/moon-phase-windows-x86_64.exe)**.
-2. Move `moon-phase-windows-x86_64.exe` to a permanent folder (such as `Documents` or `Programs`) so it isn't accidentally deleted when clearing `Downloads`.
-3. Double-click **moon-phase-windows-x86_64.exe** to start it (no installation wizard required—autostart with Windows is enabled automatically on first run and can be toggled inside the popup).
-
-### Step 2 - Pin the Moon Icon to Your Taskbar
-- Windows 11 places new system tray icons inside the overflow menu (`^`) next to the clock by default.
-- Click **`^`** in the bottom-right corner of your taskbar and **drag the moon icon onto the taskbar** so the live moon phase stays visible at all times.
-- **Left-click** the moon icon to open the info popup, or **right-click** it to open the menu or quit.
-
 ## Linux Installation for COSMIC Desktop
 
 ### Step 1 - Install the Applet
-- **Pop!_OS / Ubuntu / Debian:**
+#### **Pop!_OS / Ubuntu / Debian (`.deb`)**
   - Download **[cosmic-applet-moon_amd64.deb](https://github.com/gavril-amarant/cosmic-applet-moon/releases/latest/download/cosmic-applet-moon_amd64.deb)**.
-  - Double-click the downloaded file and click **Install**, or run in terminal:
+  - Double-click the downloaded file and click **Install**, <i>**or**</i> run this command in terminal:
     ```bash
     sudo apt install --reinstall ~/Downloads/cosmic-applet-moon_amd64.deb
     ```
-- **Fedora:**
-  ```bash
-  sudo dnf install just
-  git clone --depth 1 https://github.com/gavril-amarant/cosmic-applet-moon.git /tmp/cosmic-applet-moon
-  cd /tmp/cosmic-applet-moon
-  just install
-  rm -rf /tmp/cosmic-applet-moon
-  ```
-- **Arch Linux:**
+#### **Fedora / openSUSE (`.rpm`)**
+  - Download **[cosmic-applet-moon_x86_64.rpm](https://github.com/gavril-amarant/cosmic-applet-moon/releases/latest/download/cosmic-applet-moon_x86_64.rpm)**.
+  - Double-click the downloaded file and click **Install**, <i>**or**</i> run this command in terminal:
+    ```bash
+    sudo dnf install -y ~/Downloads/cosmic-applet-moon_x86_64.rpm
+    ```
+#### **Arch Linux**
   ```bash
   sudo pacman -S just
   git clone --depth 1 https://github.com/gavril-amarant/cosmic-applet-moon.git /tmp/cosmic-applet-moon
@@ -104,18 +93,35 @@ A lightweight, 100% offline widget/applet for **Windows** and Linux ([COSMIC Des
   <img src="assets/screenshots/settings5.png" alt="Installation done" width="620">
 </p>
 
+## Windows Installation **(`.exe`)**
+
+### Step 1 - Download & Run the Widget
+1. Download **[moon-phase-windows-x86_64.exe](https://github.com/gavril-amarant/cosmic-applet-moon/releases/latest/download/moon-phase-windows-x86_64.exe)**.
+2. Move `moon-phase-windows-x86_64.exe` to a permanent folder (such as `Documents` or `Programs`) so it isn't accidentally deleted when clearing `Downloads`.
+3. Double-click **moon-phase-windows-x86_64.exe** to start it (no installation wizard required—autostart with Windows is enabled automatically on first run and can be toggled inside the popup).
+
+### Step 2 - Pin the Moon Icon to Your Taskbar
+- Windows 11 places new system tray icons inside the overflow menu (`^`) next to the clock by default.
+- Click **`^`** in the bottom-right corner of your taskbar and **drag the moon icon onto the taskbar** so the live moon phase stays visible at all times.
+- **Left-click** the moon icon to open the info popup, or **right-click** it to open the menu or quit.
+
 ## Uninstalling
 
 ### Windows:
   1. Right-click the moon icon in the system tray and click **Quit**.
   3. Delete `moon-phase-windows-x86_64.exe` (and optionally `%APPDATA%\io.github.gavril_amarant.cosmic-ext-applet-moon`).
 
-### Pop!_OS / Ubuntu / Debian (`.deb`):
+### Pop!_OS / Ubuntu / Debian:
   ```bash
   sudo apt remove -y cosmic-applet-moon
   ```
 
-### Fedora / Arch / Pop!_OS / Ubuntu / Debian (`just install`):
+### Fedora / openSUSE:
+  ```bash
+  sudo dnf remove -y cosmic-applet-moon
+  ```
+
+### Arch:
   ```bash
   rm -f ~/.local/bin/cosmic-applet-moon
   rm -f ~/.local/share/applications/io.github.gavril_amarant.cosmic-ext-applet-moon.desktop

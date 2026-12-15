@@ -46,7 +46,7 @@ jobs:
       - name: Install build & packaging tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y libxkbcommon-dev libwayland-dev pkg-config dpkg-dev apt-utils appstream appstream-compose
+          sudo apt-get install -y libxkbcommon-dev libwayland-dev pkg-config dpkg-dev apt-utils appstream appstream-compose rpm
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -54,19 +54,24 @@ jobs:
       - name: Cache Cargo dependencies
         uses: Swatinem/rust-cache@v2
 
-      - name: Install cargo-deb
-        run: cargo install cargo-deb
+      - name: Install cargo-deb and cargo-generate-rpm
+        run: cargo install cargo-deb cargo-generate-rpm
 
-      - name: Build .deb package
+      - name: Build .deb and .rpm packages
         run: |
           cargo deb -p cosmic-applet-moon --deb-version "${{ needs.meta.outputs.deb_ver }}"
           cp target/debian/cosmic-applet-moon_*_amd64.deb target/debian/cosmic-applet-moon_amd64.deb
 
-      - name: Upload Linux .deb to GitHub Release
+          cargo generate-rpm -p moon-cosmic --package-version "${{ needs.meta.outputs.deb_ver }}"
+          cp target/generate-rpm/cosmic-applet-moon-*.x86_64.rpm target/generate-rpm/cosmic-applet-moon_x86_64.rpm
+
+      - name: Upload Linux packages to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ needs.meta.outputs.tag }}
-          files: target/debian/*.deb
+          files: |
+            target/debian/*.deb
+            target/generate-rpm/*.rpm
 
       - name: Prepare APT & AppStream repository
         env:
