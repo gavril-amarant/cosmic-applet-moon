@@ -62,7 +62,7 @@ jobs:
           cargo deb -p cosmic-applet-moon --deb-version "${{ needs.meta.outputs.deb_ver }}"
           cp target/debian/cosmic-applet-moon_*_amd64.deb target/debian/cosmic-applet-moon_amd64.deb
 
-          cargo generate-rpm -p moon-cosmic -m "version=${{ needs.meta.outputs.deb_ver }}"
+          cargo generate-rpm -p moon-cosmic --set-metadata "version=${{ needs.meta.outputs.deb_ver }}"
           cp target/generate-rpm/cosmic-applet-moon-*.x86_64.rpm target/generate-rpm/cosmic-applet-moon_x86_64.rpm
 
       - name: Upload Linux packages to GitHub Release
