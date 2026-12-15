@@ -2,13 +2,13 @@ Package: cosmic-applet-moon
 Version: 1.1.5
 Architecture: amd64
 Maintainer: Gavril Amarant
-Installed-Size: 30340
+Installed-Size: 30341
 Depends: libc6 (>= 2.39), libxkbcommon0 (>= 0.5.0)
 Filename: pool/main/cosmic-applet-moon_1.1.5_amd64.deb
-Size: 6904984
-MD5sum: 12623e2106265f4149988ff6316fd6b1
-SHA1: b9e096f992c95614ca68dc6e0a8ad7c3be9e0139
-SHA256: e2a5e8d95ea737507ea10038ebfc7b2273e55915a87f576f306dfc5a126e6489
+Size: 6896612
+MD5sum: c19e68bd1544553e13bd8cfe4a9c93b5
+SHA1: f9eb89c08a9db321eedb1928e2c09448be51e884
+SHA256: 79cd4568a9c851d7106b41db5f07b736e42350c4dd646aadbfb73bdeb95e59e3
 Section: utils
 Priority: optional
 Homepage: https://github.com/gavril-amarant/cosmic-applet-moon#readme-ov-file
