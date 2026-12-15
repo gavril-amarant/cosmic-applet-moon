@@ -100,9 +100,17 @@ A lightweight, 100% offline widget/applet that displays the current lunar phase,
 2. Move `moon-phase-windows-x86_64.exe` to a permanent folder (such as `Documents` or `Programs`) so it isn't accidentally deleted when clearing `Downloads`.
 3. Double-click **moon-phase-windows-x86_64.exe** to start it (no installation wizard required—autostart with Windows is enabled automatically on first run and can be toggled inside the popup).
 
+<p align="center">
+  <img src="assets/screenshots/windows_moon_info.png" alt="Moon Info" width="620">
+</p>
+
 ### Step 2 - Pin the Moon Icon to Your Taskbar
-- Windows 11 places new system tray icons inside the overflow menu (`^`) next to the clock by default.
-- Click **`^`** in the bottom-right corner of your taskbar and **drag the moon icon onto the taskbar** so the live moon phase stays visible at all times.
+- Windows 11 places new system tray icons inside the overflow menu (<img src="assets/screenshots/systray_down_arrow.png" alt="Hidden moon" width="25">) next to the clock by default.
+<p align="center">
+  <img src="assets/screenshots/windows_hidden_icon.png" alt="Hidden icon" width="620">
+</p>
+
+- Click <img src="assets/screenshots/systray_down_arrow.png" alt="Hidden moon" width="25"> in the bottom-right corner of your taskbar and **drag the moon icon onto the taskbar** so the live moon phase stays visible at all times.
 - **Left-click** the moon icon to open the info popup, or **right-click** it to open the menu or quit.
 
 ## Uninstalling
