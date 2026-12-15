@@ -1,8 +1,8 @@
 [package]
-homepage = "https://github.com/gavril-amarant/cosmic-applet-moon?tab=readme-ov-file#readme-ov-file"
 name = "cosmic-applet-moon"
-version = "1.0.0"
-edition = "2024"
+version.workspace = true
+edition.workspace = true
+homepage.workspace = true
 description = "Moon Phase & Horizon Times Applet for COSMIC Desktop"
 
 [dependencies]

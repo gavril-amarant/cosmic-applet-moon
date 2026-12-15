@@ -2,8 +2,8 @@ use chrono::{DateTime, Local, Utc};
 
 
 pub const APP_ID: &str = "io.github.gavril_amarant.cosmic-ext-applet-moon";
-pub const APP_VERSION: &str = "v1.1.4";
-pub const APP_HOMEPAGE: &str = "https://github.com/gavril-amarant/cosmic-applet-moon?tab=readme-ov-file#readme-ov-file";
+pub const APP_VERSION: &str = env!("CARGO_PKG_VERSION");
+pub const APP_HOMEPAGE: &str = env!("CARGO_PKG_HOMEPAGE");
 
 // ── Icon loading ─────────────────────────────────────────────
 
