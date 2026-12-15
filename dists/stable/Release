@@ -5,32 +5,32 @@ Codename: stable
 Architectures: amd64
 Components: main
 Description: APT Repository for COSMIC Moon Phase & Sun Times Applet
-Date: Tue, 15 Dec 2026 03:17:16 +0000
+Date: Tue, 15 Dec 2026 03:30:46 +0000
 MD5Sum:
- 8dc641813e046cee1ee41267568503e5              229 Release
+ 72fe0fbb59ada91c3db8127c00681239              229 Release
  34433e2e366808d870f4b1ca7419f120              732 main/binary-amd64/Packages
- 675a3cae616b56941682a4c9f1872557              521 main/binary-amd64/Packages.gz
- 1b0b627bd6610c344e492fee8c248217              906 main/dep11/Components-amd64.yml.gz
- ff1d9feb9a9fc5092d3c3ec016e5485a             9892 main/dep11/icons-128x128.tar.gz
- 287d6a59e36088b2f2d886de2151d760             3880 main/dep11/icons-64x64.tar.gz
+ 4dba46e394f7b82d09596e2e43491b31              521 main/binary-amd64/Packages.gz
+ 572ee8dbccd25427f167768b445212ae              906 main/dep11/Components-amd64.yml.gz
+ 1d17b0c2982e10211d77c618fde82829             9892 main/dep11/icons-128x128.tar.gz
+ 1a965f5e7c8946c3578065722f488e23             3881 main/dep11/icons-64x64.tar.gz
 SHA1:
- 7c6c7c4d6608728e9422befa686831e6b7978022              229 Release
+ 47309c7477555e650090cd95c92cadfe57513a5e              229 Release
  e3bac0210baf83d2c005b1fecaa37e6478053126              732 main/binary-amd64/Packages
- d56336e4a1b4ac76439b3d5ce233cf8b576a1fcc              521 main/binary-amd64/Packages.gz
- 11b7c486dcbe51625330f987a10ab8d9f376e282              906 main/dep11/Components-amd64.yml.gz
- 569cd894ab96ea198bebde3f017c7c9b28ec19b6             9892 main/dep11/icons-128x128.tar.gz
- c67d18781e05c96fe34c0d24da325d3946e128f6             3880 main/dep11/icons-64x64.tar.gz
+ 8ea6c2c5b4015b7b3d7b780f6ed86f3c54010adf              521 main/binary-amd64/Packages.gz
+ f193fd215907f9e150af2b3b8a542b334c26959a              906 main/dep11/Components-amd64.yml.gz
+ 6a59e8f226799bc5c973bf9fb14cb75626066804             9892 main/dep11/icons-128x128.tar.gz
+ 541ccb0ee2c35bb9355051e35beb69d5bbeabce7             3881 main/dep11/icons-64x64.tar.gz
 SHA256:
- cbc969941d0cc6390dbdf30ab646dc02850aa8afce75a26a77810cc3c545e731              229 Release
+ 9c5a069d79a1abbdbe368d7e8336a07904a371ee3254cc8ee8d396c2ff9ea5c3              229 Release
  90ee615a3a11ab930bc9813c1a22a570315f265ce59a6b8c26d9596412935df9              732 main/binary-amd64/Packages
- edd7d5764cf7bb3a3ca6c8aac6192ae2b60c465280548b33cf8b18abbd344533              521 main/binary-amd64/Packages.gz
- 401f33470d4376df2ac2f01ca88e5f6a73539a823016515a204664f173a0e2f4              906 main/dep11/Components-amd64.yml.gz
- 96a819cd6b2c5565783b087e68e533c13ebd8190c70165e7b23dddcd24cabf2b             9892 main/dep11/icons-128x128.tar.gz
- dd175578cd322f5d5958b8c2cba9f225fd96c532ee45a8df7bc2e01560339ad5             3880 main/dep11/icons-64x64.tar.gz
+ 610de7b947bfcba361bd567e9adec740e2e6f711457011c267445788801f1e6f              521 main/binary-amd64/Packages.gz
+ ccaa64186cbadd5ede09309281a6bb53b49a1d4ffe388e7e4314526bd14cdaf3              906 main/dep11/Components-amd64.yml.gz
+ f2396930446525ed9fd543ca8c4e2c61e05592520898d566cc7a7fc65b14ea69             9892 main/dep11/icons-128x128.tar.gz
+ 214bb074cc7430428d2141a1dfe61a039a0bedeb24953ba3ae199a479b27c197             3881 main/dep11/icons-64x64.tar.gz
 SHA512:
- 5082630baed11d03ab66c819ad305e275463d4faf9b88024a45e56105f2c8dd8d29cb477604e84c5a8fe6f1523208c799400065e4c772bae4a32555b17ec08d3              229 Release
+ ca1293011feaa1ad34944f58c482693db477363ddc86918c99dc124c89fb2ca9fff1d9e62486237f5edc117e8c3cbc21435670ecec0ba21d2360301ec6be4656              229 Release
  8031d131f3897e026c4918b29b50e956f5eaab9c0e4af80c1305e6122993a473b295027895d23b1434d703b719233fb74dcfa79cf8d3c262d47da1ebed349da9              732 main/binary-amd64/Packages
- 823b82084d73e71a3dae541c5143309e9f7869b16e0d8c4f7f1eeaad750c97fca716b538a9ac8760c18f19254360ba69051b8c74b0ba4c0d782c8f8f06fe78c2              521 main/binary-amd64/Packages.gz
- 6bd1a453f8cb19d472f7ac762e9f0a172ddf80854ca1b100a0207d925a6d44a30b58c3fd867d86406f321e1535cc069650595cedc8e50e596450ec9a8b88197e              906 main/dep11/Components-amd64.yml.gz
- a49a4e1b7a485bebaf7dea7a6a30c9ede00c7710bde357453fb123a76e4fae569f245674c9b4d31e5b3111ec30c93cbe7d4f976b95c129bbfc1cfff327642152             9892 main/dep11/icons-128x128.tar.gz
- d343ac00ce2079e5295041fd6c797a37b686a5137dc9d56ac456b371a293c20f26facec7996bf8872d3ea78ac227745c2e9168d6c8b72b34e11e9d94cba92cdd             3880 main/dep11/icons-64x64.tar.gz
+ 5fe4ba4e1c69b97738b5c1ee774ddb474cc1a5e70b6dbd566161fc4c1d6c9f9e986904a929aec7726c31dc0ff4431939c09b8c0736295e633c3dd9dc9a307034              521 main/binary-amd64/Packages.gz
+ fd525f8daca11694288e760a7ef491e11df3bb27eba507734c5b5d66e2395df194e8759aaf800c91110d8b84874bc1bab4c48df41034ca548f7027039780e22c              906 main/dep11/Components-amd64.yml.gz
+ 6a23d2e3bd582f9fcda6f2a36573e6a549955aea1734d9a4b5385d076379e1111205abb5a5438f0a8f9679edd5cc42b6d299965715ba86ae82c8fd49305ffe51             9892 main/dep11/icons-128x128.tar.gz
+ 6c8b23813bf459f1df8d42199a7c395f7e1135a6b78ce95a61b14ae69c52e1756b7332d62a1c3a62d269c8b05b1a2681d3608182965ce6fb1d71fc53f5b68dd1             3881 main/dep11/icons-64x64.tar.gz
