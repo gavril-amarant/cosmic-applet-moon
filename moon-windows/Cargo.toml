@@ -25,6 +25,10 @@ windows-sys = { version = "0.59", features = [
     "Win32_UI_WindowsAndMessaging",
 ] }
 
+[profile.release]
+strip = true
+lto = "thin"
+codegen-units = 1
 
 # Keeps moon-windows isolated from the root Linux Cargo.lock
 [workspace]

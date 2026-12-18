@@ -59,11 +59,11 @@ jobs:
 
       - name: Build .deb and .rpm packages
         run: |
-          cargo deb -p cosmic-applet-moon --deb-version "${{ needs.meta.outputs.deb_ver }}"
-          cp target/debian/cosmic-applet-moon_*_amd64.deb target/debian/cosmic-applet-moon_amd64.deb
+          cargo deb -p cosmic-ext-applet-moon --deb-version "${{ needs.meta.outputs.deb_ver }}"
+          cp target/debian/cosmic-ext-applet-moon_*_amd64.deb target/debian/cosmic-ext-applet-moon_amd64.deb
 
           cargo generate-rpm -p moon-cosmic --set-metadata 'version = "${{ needs.meta.outputs.deb_ver }}"'
-          cp target/generate-rpm/cosmic-applet-moon-*.x86_64.rpm target/generate-rpm/cosmic-applet-moon_x86_64.rpm
+          cp target/generate-rpm/cosmic-ext-applet-moon-*.x86_64.rpm target/generate-rpm/cosmic-ext-applet-moon_x86_64.rpm
 
       - name: Upload Linux packages to GitHub Release
         uses: softprops/action-gh-release@v2
@@ -85,35 +85,35 @@ jobs:
           mkdir -p apt-repo/dists/stable/main/dep11
           mkdir -p pkg-extract
 
-          cp target/debian/cosmic-applet-moon_${{ needs.meta.outputs.deb_ver }}*_amd64.deb apt-repo/pool/main/
+          cp target/debian/cosmic-ext-applet-moon_${{ needs.meta.outputs.deb_ver }}*_amd64.deb apt-repo/pool/main/
           gpg --armor --export "$GPG_KEY_ID" > apt-repo/public.gpg
 
           dpkg-deb -x apt-repo/pool/main/*.deb pkg-extract/
           mkdir -p appstream-out
           appstreamcli compose \
-            --origin=cosmic-applet-moon \
+            --origin=cosmic-ext-applet-moon \
             --components=io.github.gavril_amarant.cosmic-ext-applet-moon \
             --result-root=appstream-out \
             pkg-extract/
 
           appstreamcli convert \
-            appstream-out/usr/share/swcatalog/xml/cosmic-applet-moon.xml.gz \
+            appstream-out/usr/share/swcatalog/xml/cosmic-ext-applet-moon.xml.gz \
             appstream-out/Components-amd64.yml
 
-          sed -i "/^Version: '1.0'/a Origin: cosmic-applet-moon" appstream-out/Components-amd64.yml
-          sed -i "/^Type: desktop-application/a Package: cosmic-applet-moon" appstream-out/Components-amd64.yml
+          sed -i "/^Version: '1.0'/a Origin: cosmic-ext-applet-moon" appstream-out/Components-amd64.yml
+          sed -i "/^Type: desktop-application/a Package: cosmic-ext-applet-moon" appstream-out/Components-amd64.yml
           gzip -9 -c appstream-out/Components-amd64.yml > apt-repo/dists/stable/main/dep11/Components-amd64.yml.gz
 
-          tar -czf apt-repo/dists/stable/main/dep11/icons-128x128.tar.gz -C appstream-out/usr/share/swcatalog/icons/cosmic-applet-moon/128x128 .
-          tar -czf apt-repo/dists/stable/main/dep11/icons-64x64.tar.gz -C appstream-out/usr/share/swcatalog/icons/cosmic-applet-moon/64x64 .
+          tar -czf apt-repo/dists/stable/main/dep11/icons-128x128.tar.gz -C appstream-out/usr/share/swcatalog/icons/cosmic-ext-applet-moon/128x128 .
+          tar -czf apt-repo/dists/stable/main/dep11/icons-64x64.tar.gz -C appstream-out/usr/share/swcatalog/icons/cosmic-ext-applet-moon/64x64 .
 
           cd apt-repo
           dpkg-scanpackages --arch amd64 pool/main > dists/stable/main/binary-amd64/Packages
           gzip -k -f dists/stable/main/binary-amd64/Packages
 
           cat <<EOF > dists/stable/Release
-          Origin: cosmic-applet-moon
-          Label: cosmic-applet-moon
+          Origin: cosmic-ext-applet-moon
+          Label: cosmic-ext-applet-moon
           Suite: stable
           Codename: stable
           Architectures: amd64

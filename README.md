@@ -51,24 +51,24 @@ A lightweight, 100% offline widget/applet that displays the current lunar phase,
 
 ### Step 1 - Install the Applet
 #### **Pop!_OS / Ubuntu / Debian (`.deb`)**
-  - Download **[cosmic-applet-moon_amd64.deb](https://github.com/gavril-amarant/cosmic-applet-moon/releases/latest/download/cosmic-applet-moon_amd64.deb)**.
+  - Download **[cosmic-ext-applet-moon_amd64.deb](https://github.com/gavril-amarant/cosmic-ext-applet-moon/releases/latest/download/cosmic-ext-applet-moon_amd64.deb)**.
   - Double-click the downloaded file and click **Install**, <i>**or**</i> run this command in terminal:
     ```bash
-    sudo apt install --reinstall ~/Downloads/cosmic-applet-moon_amd64.deb
+    sudo apt install --reinstall ~/Downloads/cosmic-ext-applet-moon_amd64.deb
     ```
 #### **Fedora / openSUSE (`.rpm`)**
-  - Download **[cosmic-applet-moon_x86_64.rpm](https://github.com/gavril-amarant/cosmic-applet-moon/releases/latest/download/cosmic-applet-moon_x86_64.rpm)**.
+  - Download **[cosmic-ext-applet-moon_x86_64.rpm](https://github.com/gavril-amarant/cosmic-ext-applet-moon/releases/latest/download/cosmic-ext-applet-moon_x86_64.rpm)**.
   - Double-click the downloaded file and click **Install**, <i>**or**</i> run this command in terminal:
     ```bash
-    sudo dnf install -y ~/Downloads/cosmic-applet-moon_x86_64.rpm
+    sudo dnf install -y ~/Downloads/cosmic-ext-applet-moon_x86_64.rpm
     ```
 #### **Arch Linux**
   ```bash
   sudo pacman -S just
-  git clone --depth 1 https://github.com/gavril-amarant/cosmic-applet-moon.git /tmp/cosmic-applet-moon
-  cd /tmp/cosmic-applet-moon
+  git clone --depth 1 https://github.com/gavril-amarant/cosmic-ext-applet-moon.git /tmp/cosmic-ext-applet-moon
+  cd /tmp/cosmic-ext-applet-moon
   just install
-  rm -rf /tmp/cosmic-applet-moon
+  rm -rf /tmp/cosmic-ext-applet-moon
   ```
 
 ### Step 2 - Show the Applet in Your Panel or Dock
@@ -96,7 +96,7 @@ A lightweight, 100% offline widget/applet that displays the current lunar phase,
 ## Windows Installation **(`.exe`)**
 
 ### Step 1 - Download & Run the Widget
-1. Download **[moon-phase-windows-x86_64.exe](https://github.com/gavril-amarant/cosmic-applet-moon/releases/latest/download/moon-phase-windows-x86_64.exe)**.
+1. Download **[moon-phase-windows-x86_64.exe](https://github.com/gavril-amarant/cosmic-ext-applet-moon/releases/latest/download/moon-phase-windows-x86_64.exe)**.
 2. Move `moon-phase-windows-x86_64.exe` to a permanent folder (such as `Documents` or `Programs`) so it isn't accidentally deleted when clearing `Downloads`.
 3. Double-click **moon-phase-windows-x86_64.exe** to start it (no installation wizard required—autostart with Windows is enabled automatically on first run and can be toggled inside the popup).
 
@@ -121,17 +121,17 @@ A lightweight, 100% offline widget/applet that displays the current lunar phase,
 
 ### Pop!_OS / Ubuntu / Debian:
   ```bash
-  sudo apt remove -y cosmic-applet-moon
+  sudo apt remove -y cosmic-ext-applet-moon
   ```
 
 ### Fedora / openSUSE:
   ```bash
-  sudo dnf remove -y cosmic-applet-moon
+  sudo dnf remove -y cosmic-ext-applet-moon
   ```
 
 ### Arch:
   ```bash
-  rm -f ~/.local/bin/cosmic-applet-moon
+  rm -f ~/.local/bin/cosmic-ext-applet-moon
   rm -f ~/.local/share/applications/io.github.gavril_amarant.cosmic-ext-applet-moon.desktop
   rm -f ~/.local/share/icons/hicolor/128x128/apps/io.github.gavril_amarant.cosmic-ext-applet-moon.png
   gtk-update-icon-cache -f -t ~/.local/share/icons/hicolor 2>/dev/null || true
@@ -162,8 +162,8 @@ A lightweight, 100% offline widget/applet that displays the current lunar phase,
 ### Build & Install
 
 ```bash
-git clone https://github.com/gavril-amarant/cosmic-applet-moon.git
-cd cosmic-applet-moon
+git clone https://github.com/gavril-amarant/cosmic-ext-applet-moon.git
+cd cosmic-ext-applet-moon
 ```
 
 #### Option 1 - Install on any Linux distro
@@ -174,8 +174,8 @@ just install
 #### Option 2 - Build & install `.deb` for Debian / Ubuntu / Pop!_OS
 ```bash
 cargo install cargo-deb
-cargo deb -p cosmic-applet-moon
-sudo apt install --reinstall ./target/debian/cosmic-applet-moon_*_amd64.deb
+cargo deb -p cosmic-ext-applet-moon
+sudo apt install --reinstall ./target/debian/cosmic-ext-applet-moon_*_amd64.deb
 ```
 
 #### Option 3 - Build the Windows `.exe`

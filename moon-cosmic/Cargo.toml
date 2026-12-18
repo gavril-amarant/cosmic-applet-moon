@@ -1,9 +1,13 @@
 [package]
-name = "cosmic-applet-moon"
+name = "cosmic-ext-applet-moon"
 version.workspace = true
 edition.workspace = true
 homepage.workspace = true
 description = "Moon Phase & Horizon Times Applet for COSMIC Desktop"
+
+[[bin]]
+name = "cosmic-ext-applet-moon"
+path = "src/main.rs"
 
 [dependencies]
 chrono = "0.4"
@@ -33,7 +37,7 @@ section = "utils"
 priority = "optional"
 depends = "$auto"
 assets = [
-    ["../target/release/cosmic-applet-moon", "usr/bin/", "755"],
+    ["../target/release/cosmic-ext-applet-moon", "usr/bin/", "755"],
     ["../assets/io.github.gavril_amarant.cosmic-ext-applet-moon.desktop", "usr/share/applications/", "644"],
     ["../assets/io.github.gavril_amarant.cosmic-ext-applet-moon.metainfo.xml", "usr/share/metainfo/", "644"],
     ["../assets/icons/app-icon-128.png", "usr/share/icons/hicolor/128x128/apps/io.github.gavril_amarant.cosmic-ext-applet-moon.png", "644"],
@@ -49,10 +53,10 @@ A lightweight, 100% offline panel applet for the COSMIC Desktop Environment \
 that displays lunar phases, illumination, and local moon/sun rise and set times."""
 group = "Applications/System"
 assets = [
-    { source = "../target/release/cosmic-applet-moon", dest = "/usr/bin/cosmic-applet-moon", mode = "755" },
+    { source = "../target/release/cosmic-ext-applet-moon", dest = "/usr/bin/cosmic-ext-applet-moon", mode = "755" },
     { source = "../assets/io.github.gavril_amarant.cosmic-ext-applet-moon.desktop", dest = "/usr/share/applications/io.github.gavril_amarant.cosmic-ext-applet-moon.desktop", mode = "644" },
     { source = "../assets/io.github.gavril_amarant.cosmic-ext-applet-moon.metainfo.xml", dest = "/usr/share/metainfo/io.github.gavril_amarant.cosmic-ext-applet-moon.metainfo.xml", mode = "644" },
     { source = "../assets/icons/app-icon-128.png", dest = "/usr/share/icons/hicolor/128x128/apps/io.github.gavril_amarant.cosmic-ext-applet-moon.png", mode = "644" },
-    { source = "../LICENSE", dest = "/usr/share/licenses/cosmic-applet-moon/LICENSE", mode = "644", doc = true },
+    { source = "../LICENSE", dest = "/usr/share/licenses/cosmic-ext-applet-moon/LICENSE", mode = "644", doc = true },
 ]
 

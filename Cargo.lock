@@ -916,23 +916,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "cosmic-applet-moon"
-version = "1.1.5"
-dependencies = [
- "chrono",
- "chrono-tz",
- "iana-time-zone",
- "image",
- "libcosmic",
- "moon-core",
- "open",
- "ron",
- "serde",
- "tokio",
- "zbus 6.2.1",
-]
-
-[[package]]
 name = "cosmic-client-toolkit"
 version = "0.2.0"
 source = "git+https://github.com/pop-os/cosmic-protocols?rev=c0cff4d#c0cff4db14c37ed954983158e4055aa94c7741d9"
@@ -973,6 +956,23 @@ source = "git+https://github.com/pop-os/libcosmic#dd108aa99d7306110eef06da43eafc
 dependencies = [
  "quote",
  "syn 3.0.9",
+]
+
+[[package]]
+name = "cosmic-ext-applet-moon"
+version = "1.1.6"
+dependencies = [
+ "chrono",
+ "chrono-tz",
+ "iana-time-zone",
+ "image",
+ "libcosmic",
+ "moon-core",
+ "open",
+ "ron",
+ "serde",
+ "tokio",
+ "zbus 6.2.1",
 ]
 
 [[package]]
@@ -3232,7 +3232,7 @@ dependencies = [
 
 [[package]]
 name = "moon-core"
-version = "1.1.5"
+version = "1.1.6"
 dependencies = [
  "chrono",
  "chrono-tz",

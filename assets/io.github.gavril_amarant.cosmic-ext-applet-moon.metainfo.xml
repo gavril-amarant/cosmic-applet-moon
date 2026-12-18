@@ -12,7 +12,7 @@
     </release>
   </releases>  
   <id>io.github.gavril_amarant.cosmic-ext-applet-moon</id>
-  <icon type="remote" width="128" height="128">https://raw.githubusercontent.com/gavril-amarant/cosmic-applet-moon/main/assets/icons/app-icon-128.png</icon>
+  <icon type="remote" width="128" height="128">https://raw.githubusercontent.com/gavril-amarant/cosmic-ext-applet-moon/main/assets/icons/app-icon-128.png</icon>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT</project_license>
   <name>Moon Phase</name>
@@ -25,25 +25,25 @@
     </p>
   </description>
   <launchable type="desktop-id">io.github.gavril_amarant.cosmic-ext-applet-moon.desktop</launchable>
-  <url type="homepage">https://github.com/gavril-amarant/cosmic-applet-moon</url>
-  <url type="vcs-browser">https://github.com/gavril-amarant/cosmic-applet-moon</url>
+  <url type="homepage">https://github.com/gavril-amarant/cosmic-ext-applet-moon</url>
+  <url type="vcs-browser">https://github.com/gavril-amarant/cosmic-ext-applet-moon</url>
   <screenshots>
     <screenshot type="default">
       <caption>Moon Phase popup showing illumination, lunation strip, and horizon times</caption>
-      <image>https://raw.githubusercontent.com/gavril-amarant/cosmic-applet-moon/main/assets/screenshots/moon_info.png</image>
+      <image>https://raw.githubusercontent.com/gavril-amarant/cosmic-ext-applet-moon/main/assets/screenshots/moon_info.png</image>
     </screenshot>
     <screenshot>
       <caption>Real time Moon Phase icon in the top panel</caption>
-      <image>https://raw.githubusercontent.com/gavril-amarant/cosmic-applet-moon/main/assets/screenshots/moon_icon.png</image>
+      <image>https://raw.githubusercontent.com/gavril-amarant/cosmic-ext-applet-moon/main/assets/screenshots/moon_icon.png</image>
     </screenshot>
     <screenshot>
       <caption>Upcoming Full Moon system notification</caption>
-      <image>https://raw.githubusercontent.com/gavril-amarant/cosmic-applet-moon/main/assets/screenshots/notification.png</image>
+      <image>https://raw.githubusercontent.com/gavril-amarant/cosmic-ext-applet-moon/main/assets/screenshots/notification.png</image>
     </screenshot>        
   </screenshots>
   <provides>
     <id>com.system76.CosmicApplet</id>
-    <binary>cosmic-applet-moon</binary>
+    <binary>cosmic-ext-applet-moon</binary>
   </provides>
   <content_rating type="oars-1.1" />
 </component>
