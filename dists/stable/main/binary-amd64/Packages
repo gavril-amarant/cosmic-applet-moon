@@ -1,17 +1,17 @@
-Package: cosmic-applet-moon
-Version: 1.1.5
+Package: cosmic-ext-applet-moon
+Version: 1.1.6
 Architecture: amd64
 Maintainer: Gavril Amarant
-Installed-Size: 30341
+Installed-Size: 30362
 Depends: libc6 (>= 2.39), libxkbcommon0 (>= 0.5.0)
-Filename: pool/main/cosmic-applet-moon_1.1.5_amd64.deb
-Size: 6896612
-MD5sum: c19e68bd1544553e13bd8cfe4a9c93b5
-SHA1: f9eb89c08a9db321eedb1928e2c09448be51e884
-SHA256: 79cd4568a9c851d7106b41db5f07b736e42350c4dd646aadbfb73bdeb95e59e3
+Filename: pool/main/cosmic-ext-applet-moon_1.1.6_amd64.deb
+Size: 6898384
+MD5sum: d4da38382ac7fb4a4a6a6ac998402e2d
+SHA1: 487e54c05998651dd6c7c69be121da8c7b3ebae8
+SHA256: a5d95c97889965f201fcc357e00537a98558b8379d2f9d0eb5674bd0099cd032
 Section: utils
 Priority: optional
-Homepage: https://github.com/gavril-amarant/cosmic-applet-moon#readme-ov-file
+Homepage: https://github.com/gavril-amarant/cosmic-ext-applet-moon#readme-ov-file
 Description: Moon Phase & Horizon Times Applet for COSMIC Desktop
  A lightweight, 100% offline panel applet for the COSMIC Desktop Environment
  that displays lunar phases, illumination, and local moon/sun rise and set
